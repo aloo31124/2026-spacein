@@ -1,12 +1,11 @@
 <div class="version-info">
-    June 28, 2026 at 8:17:50 AM GMT+8
+    版本 {{ version.appVersion }}<ng-container *ngIf="version.iosVersion">（iOS {{ version.iosVersion }}）</ng-container>
     <br>
-    deploy git commit:  78e1444
+    {{ version.buildTime }}
     <br>
-    [fix] 更新 後端 API 設定。第二次
-    <br>
-    [fix] #? [登入連線] 修正 Firebase 憑證載入並排除服務帳戶私鑰。
-    <br>
-    [feature] #? [預約資訊] 合併地址地圖與電話通話動作圖示。 78e1444
-    <br>
+    deploy git commit: {{ version.commitHash }}
+    <ng-container *ngFor="let title of version.recentCommits">
+        <br>
+        {{ title }}
+    </ng-container>
 </div>

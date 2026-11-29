@@ -2,6 +2,8 @@
   "name": "space-in",
   "version": "2.3.0",
   "scripts": {
+    "version:update": "node scripts/update-app-version.mjs",
+    "prebuild:prod": "npm run version:update",
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
