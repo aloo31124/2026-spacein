@@ -25,11 +25,13 @@
     }
 }
 
+// 遮罩固定於整個 viewport（含 header 區域），加深色並模糊，讓深紫 header 也明顯被遮住
 .dialog-mask {
-    position: absolute;
+    position: fixed;
     inset: 0;
-    background: rgba(40, 12, 58, 0.5);
-    backdrop-filter: blur(2px);
+    background: rgba(20, 6, 30, 0.58);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
 }
 
 .dialog {
