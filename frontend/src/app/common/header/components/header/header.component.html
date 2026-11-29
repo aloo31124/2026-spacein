@@ -2,7 +2,7 @@
     <!-- header 底圖：inline SVG 取代依寬度切換的 PNG（2000/1000/400px），任意寬度皆清晰且不需額外下載 -->
     <!-- 首頁主 header（比例沿用原圖 1000x163） -->
     <svg *ngIf="isMainHeader; else notMainHeader" class="img-header-main" viewBox="0 0 1000 163"
-         preserveAspectRatio="xMidYMin meet" aria-hidden="true">
+         preserveAspectRatio="xMidYMax slice" aria-hidden="true">
         <defs>
             <linearGradient id="hdrMainBg" x1="0" y1="0" x2="1" y2="0">
                 <stop offset="0" stop-color="#5B1A86" />
@@ -37,7 +37,7 @@
     </svg>
     <!-- 次頁 header（比例沿用原圖 1002x94） -->
     <ng-template #notMainHeader>
-        <svg class="img-header" viewBox="0 0 1002 94" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
+        <svg class="img-header" viewBox="0 0 1002 94" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
             <defs>
                 <linearGradient id="hdrSubBg" x1="0" y1="0" x2="1" y2="0">
                     <stop offset="0" stop-color="#5B1A86" />

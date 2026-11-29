@@ -61,6 +61,20 @@ header {
 }
 
 
+// 手機版：依寬度等比縮放時 header 只有約 37~67px，左上角返回／會員圖示（約 38~78px）與標題會落在白底上。
+// 改為固定高度並以 xMidYMax slice 對齊底部、裁切左右，保留波浪底邊且紫底涵蓋圖示；
+// 高度不超過 headerPeddingHeigh（次頁 100px、首頁 160px），內容不被遮住。
+@media (max-width: 500px) {
+    header {
+        .img-header {
+            height: 100px;
+        }
+        .img-header-main {
+            height: 118px;
+        }
+    }
+}
+
 .padding-box {
     background: white;
 }
