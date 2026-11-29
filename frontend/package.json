@@ -1,6 +1,6 @@
 {
   "name": "space-in",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "scripts": {
     "version:update": "node scripts/update-app-version.mjs",
     "prebuild:prod": "npm run version:update",
