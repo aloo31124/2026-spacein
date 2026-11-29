@@ -43,6 +43,8 @@ export class HeaderComponent implements OnInit {
    * 設定判斷 該 header 底圖 
    */
   setHeaderImg(checkUrl: string) {
+    // 首次載入時尚無路由紀錄，checkUrl 為 undefined，需先補空字串避免 .replace 拋錯
+    checkUrl = checkUrl || "";
 
     this.isShowIcon = (checkUrl.replace("/", "") !== "");
 
