@@ -10,6 +10,7 @@ import { jwtDecode } from 'jwt-decode';  // 需要安裝 jwt-decode 套件
 import { BehaviorSubject } from 'rxjs';
 import { DialogService } from 'src/app/common/dialog/services/dialog.service';
 import { environment } from 'src/environments/environment';
+import { PageTransitionService } from 'src/app/common/page-transition/services/page-transition.service';
 
 declare const google: any; // <- 補這行，因為是外部的 global 變數
 
@@ -34,7 +35,8 @@ export class GoogleAuthService {
     private router: Router,
     private registerService: RegisterService,
     private dialogService: DialogService,
-  ) { 
+    private pageTransitionService: PageTransitionService,
+  ) {
     this.initNativeGoogleLogin();
     this.checkToken();
     this.loadGoogleOneTapSDK();
@@ -344,7 +346,8 @@ export class GoogleAuthService {
   checkLogin(user: any) {
     this.setLoading(false); // 流程結束, 關閉 loading
     if (this.currentUser) {
-      alert(user.email + " 成功登入!");
+      // 以 logo 登入過場取代「成功登入」提示視窗，過場內顯示登入帳號
+      this.pageTransitionService.playLogin(user.email || "");
       this.isLoginIn = true;
       this.routeUrlRecordService.nextPage("home", {});
     }

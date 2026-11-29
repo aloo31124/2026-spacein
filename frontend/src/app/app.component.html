@@ -2,6 +2,9 @@
 
 <router-outlet></router-outlet>
 
+<!-- Logo 過場動畫（登入成功、畫面切換） -->
+<app-page-transition></app-page-transition>
+
 <div class="app-dialog-container" *ngIf="dialogState.isVisible">
     <div class="app-dialog-mask"></div>
     <div class="app-dialog" [ngClass]="{'app-dialog-flash': dialogState.isFlash}">

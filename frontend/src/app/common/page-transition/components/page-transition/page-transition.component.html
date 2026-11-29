@@ -1,0 +1,53 @@
+<div class="page-transition" *ngIf="state.isVisible"
+     [ngClass]="{'page-transition-login': state.variant === 'login'}"
+     role="status" aria-live="polite">
+    <div class="page-transition-content">
+        <!-- Space In logo（inline SVG，依 assets/images/logo/logo.png 重繪：立方體＋行星＋光環） -->
+        <svg class="pt-logo" viewBox="-10 -10 220 192" aria-hidden="true">
+            <defs>
+                <linearGradient id="ptPlanet" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#9B5BE0" />
+                    <stop offset="1" stop-color="#E26CB4" />
+                </linearGradient>
+                <clipPath id="ptTopFace">
+                    <path d="M100 0L200 38L100 72L0 38Z" />
+                </clipPath>
+            </defs>
+            <g class="pt-cube">
+                <!-- 側面（淡粉半透明） -->
+                <path d="M100 0L200 38V134L100 172L0 134V38Z" fill="#F4CBFF" opacity=".9" />
+                <!-- 頂面、底面 -->
+                <path d="M100 0L200 38L100 72L0 38Z" fill="#7F7BFF" />
+                <path d="M0 134L100 104L200 134L100 172Z" fill="#7F7BFF" />
+                <!-- 行星陰影 -->
+                <ellipse cx="100" cy="134" rx="38" ry="7" fill="#3D3A8C" opacity=".75" />
+                <!-- 行星 -->
+                <g class="pt-planet">
+                    <circle cx="100" cy="84" r="46" fill="url(#ptPlanet)" />
+                    <circle cx="100" cy="84" r="46" fill="#4A40A8" opacity=".85" clip-path="url(#ptTopFace)" />
+                </g>
+                <!-- 光環 -->
+                <ellipse cx="100" cy="86" rx="96" ry="17" fill="none" stroke="#C77DD8" stroke-width="5"
+                         transform="rotate(8 100 86)" opacity=".9" />
+                <!-- 中央稜線 -->
+                <path d="M100 72V172" stroke="#fff" stroke-width="2" />
+                <!-- 繞行光環的衛星 -->
+                <g transform="rotate(8 100 86)">
+                    <circle r="7" fill="#3D3A8C">
+                        <animateMotion dur="1.4s" repeatCount="indefinite"
+                                       path="M196 86A96 17 0 1 1 4 86A96 17 0 1 1 196 86" />
+                    </circle>
+                </g>
+                <!-- 靜態小衛星 -->
+                <circle cx="182" cy="84" r="4.5" fill="#3D3A8C" />
+                <circle cx="22" cy="116" r="4.5" fill="#3D3A8C" />
+            </g>
+        </svg>
+
+        <div class="pt-message" *ngIf="state.variant === 'login'">
+            <div class="pt-title">登入成功</div>
+            <div class="pt-subtitle" *ngIf="state.message">{{ state.message }}</div>
+        </div>
+        <div class="pt-bar"><span></span></div>
+    </div>
+</div>

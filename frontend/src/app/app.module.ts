@@ -7,6 +7,7 @@ import { HttpClientModule } from '@angular/common/http';
 
 import { AppComponent } from './app.component';
 import { HeaderComponent } from './common/header/components/header/header.component';
+import { PageTransitionComponent } from './common/page-transition/components/page-transition/page-transition.component';
 import { ImgBtnComponent } from './common/button/components/img-btn/img-btn.component';
 import { HomePageComponent } from './home/components/home-page/home-page.component';
 import { LoginPageComponent } from './auth-route/components/login-page/login-page.component';
@@ -65,6 +66,7 @@ import { ContactActionIconComponent } from './common/contact-action/components/c
   declarations: [
     AppComponent,
     HeaderComponent,
+    PageTransitionComponent,
     ImgBtnComponent,
     HomePageComponent,
     LoginPageComponent,
