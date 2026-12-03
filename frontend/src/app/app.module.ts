@@ -29,6 +29,7 @@ import { WordShrotenPipe } from './common/pipe/word-shroten.pipe';
 import { InputComponent } from './common/input/components/input/input.component';
 import { DateToDayOfWeekPipe } from './common/pipe/date-to-day-of-week.pipe';
 import { LoadingBasicComponent } from './common/loading/components/loading-basic/loading-basic.component';
+import { LogoLoaderComponent } from './common/loading/components/logo-loader/logo-loader.component';
 import { ReviewRoomOverviewComponent } from './review-room/components/review-room-overview/review-room-overview.component';
 import { AccountPageComponent } from './auth-route/components/account-page/account-page.component';
 import { SysDashboardComponent } from './manager-system/components/sys-dashboard/sys-dashboard.component';
@@ -87,6 +88,7 @@ import { ContactActionIconComponent } from './common/contact-action/components/c
     InputComponent,
     DateToDayOfWeekPipe,
     LoadingBasicComponent,
+    LogoLoaderComponent,
     ReviewRoomOverviewComponent,
     AccountPageComponent,
     SysDashboardComponent,

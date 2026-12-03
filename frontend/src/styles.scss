@@ -398,3 +398,10 @@ app-calendar-picker .calendar-content {
         animation-duration: 0.01ms;
     }
 }
+
+/* 頁面內載入中（app-logo-loader）：置中並保留上下留白，取代原 icon_loading.gif 靠左顯示 */
+.loading-gif {
+    display: flex;
+    justify-content: center;
+    padding: 24px 0;
+}

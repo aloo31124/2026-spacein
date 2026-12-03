@@ -1,0 +1,73 @@
+:host {
+    display: inline-flex;
+}
+
+.logo-loader {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.ll-logo {
+    height: auto;
+    overflow: visible;
+}
+
+.ll-cube {
+    transform-origin: 100px 86px;
+    animation: ll-bob 1.2s ease-in-out infinite;
+}
+
+.ll-planet {
+    transform-origin: 100px 84px;
+    animation: ll-float 1.6s ease-in-out infinite;
+}
+
+.ll-dots {
+    display: flex;
+    gap: 6px;
+
+    span {
+        // 重設全域 span 的 padding: 10px，避免圓點被撐大
+        padding: 0;
+        display: block;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #681C82;
+        animation: ll-dot 1s ease-in-out infinite;
+
+        &:nth-child(2) { animation-delay: .15s; }
+        &:nth-child(3) { animation-delay: .3s; }
+    }
+}
+
+.ll-label {
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: #681C82;
+}
+
+@keyframes ll-bob {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-8px) scale(1.03); }
+}
+
+@keyframes ll-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+@keyframes ll-dot {
+    0%, 100% { opacity: .25; transform: translateY(0); }
+    50% { opacity: 1; transform: translateY(-4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ll-cube,
+    .ll-planet,
+    .ll-dots span {
+        animation: none;
+    }
+}

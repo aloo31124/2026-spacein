@@ -1,11 +1,7 @@
-
 <div class="loading-container" *ngIf="isLoading">
-
-    <div class="loading-mask" *ngIf="isLoading">
+    <div class="loading-mask"></div>
+    <!-- 載入中：logo 動畫卡片（取代原 icon_loading.gif 轉圈圖） -->
+    <div class="loading-card">
+        <app-logo-loader [size]="72" label="載入中"></app-logo-loader>
     </div>
-
-    <div class="loading-gif" *ngIf="isLoading">
-        <img src="assets/images/icon/icon_loading.gif" style="width: 50px;">
-    </div>
-
 </div>
