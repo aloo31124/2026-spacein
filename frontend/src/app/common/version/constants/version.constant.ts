@@ -4,16 +4,26 @@
  */
 export const APP_VERSION = {
   /** 網頁／Android 版本（frontend/package.json） */
-  appVersion: "2.3.2",
+  appVersion: "2.3.3",
   /** iOS 版本與 build（project.pbxproj） */
-  iosVersion: "4.4 (3)",
+  iosVersion: "4.5 (1)",
   /** 建置時 git commit 短 hash */
-  commitHash: "8add523",
+  commitHash: "25e2b86",
   /** 更新紀錄：上個月 1 號起所有 commit，依月份分組（新到舊） */
   changelog: [
     {
       "month": "2026 年 12 月",
       "items": [
+        {
+          "date": "12/03",
+          "type": "更新",
+          "title": "[發版] Android 2.3.3、iOS 4.5 (1)：開 App／登出 logo 動畫、載入動畫與更新紀錄。"
+        },
+        {
+          "date": "12/03",
+          "type": "更新",
+          "title": "[登入頁] 更新資訊完整列出近兩個月（11、12 月）所有更新項目。"
+        },
         {
           "date": "12/03",
           "type": "更新",
@@ -103,5 +113,5 @@ export const APP_VERSION = {
     }
   ],
   /** 建置時間（Asia/Taipei） */
-  buildTime: "2026/12/03 09:53",
+  buildTime: "2026/12/03 09:55",
 };
