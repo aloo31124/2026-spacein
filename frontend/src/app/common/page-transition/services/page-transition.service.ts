@@ -4,9 +4,10 @@ import { BehaviorSubject } from 'rxjs';
 /*
  * 過場動畫類型
  * - route：一般畫面切換
- * - login：登入成功（顯示歡迎文字，停留較久）
+ * - login：使用者手動登入成功（顯示「登入成功＋帳號」，停留較久）
+ * - splash：品牌開場（開 App 還原登入狀態、登出），僅 logo 動畫不顯示文字
  */
-export type PageTransitionVariant = 'route' | 'login';
+export type PageTransitionVariant = 'route' | 'login' | 'splash';
 
 export interface PageTransitionState {
   isVisible: boolean;
@@ -27,6 +28,8 @@ export class PageTransitionService {
   static readonly ROUTE_MIN_MS = 450;
   // 登入成功最短顯示時間（毫秒）
   static readonly LOGIN_MIN_MS = 1400;
+  // 品牌開場（開 App、登出）最短顯示時間（毫秒）
+  static readonly SPLASH_MIN_MS = 1100;
 
   private stateSubject = new BehaviorSubject<PageTransitionState>({
     isVisible: false,
@@ -43,18 +46,18 @@ export class PageTransitionService {
 
   /*
    * 顯示過場動畫
-   * 若登入過場正在顯示，一般換頁不覆蓋其類型與文字，只延長顯示時間。
+   * 若登入／品牌開場過場正在顯示，一般換頁不覆蓋其類型與文字，只延長顯示時間。
    */
   show(variant: PageTransitionVariant = 'route', message = '', minMs = PageTransitionService.ROUTE_MIN_MS) {
     this.clearHideTimer();
     const current = this.stateSubject.value;
-    const keepLogin = current.isVisible && current.variant === 'login' && variant === 'route';
+    const keepCurrent = current.isVisible && current.variant !== 'route' && variant === 'route';
 
     this.minVisibleUntil = Math.max(this.minVisibleUntil, Date.now() + minMs);
     this.stateSubject.next({
       isVisible: true,
-      variant: keepLogin ? 'login' : variant,
-      message: keepLogin ? current.message : message,
+      variant: keepCurrent ? current.variant : variant,
+      message: keepCurrent ? current.message : message,
     });
   }
 
@@ -79,6 +82,17 @@ export class PageTransitionService {
   playLogin(message: string) {
     this.show('login', message, PageTransitionService.LOGIN_MIN_MS);
     this.hide();
+  }
+
+  /*
+   * 品牌開場：開 App 還原登入狀態、登出時播放同一段 logo 動畫（不顯示文字）。
+   * autoHide=false 時由呼叫端在流程結束後呼叫 hide()（例如等待 session 檢查完成）。
+   */
+  playSplash(autoHide = true) {
+    this.show('splash', '', PageTransitionService.SPLASH_MIN_MS);
+    if (autoHide) {
+      this.hide();
+    }
   }
 
   private clearHideTimer() {

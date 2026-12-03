@@ -38,6 +38,8 @@ export class GoogleAuthService {
     private pageTransitionService: PageTransitionService,
   ) {
     this.initNativeGoogleLogin();
+    // 開 App：播放品牌開場 logo 動畫，同時檢查是否有已儲存的登入狀態
+    this.pageTransitionService.playSplash();
     this.checkToken();
     this.loadGoogleOneTapSDK();
   }
@@ -99,13 +101,16 @@ export class GoogleAuthService {
   /*
    * 登出 
    */
-  logout() {
+  async logout() {
+    // 登出與開 App 播放同一段品牌 logo 動畫，不再顯示提示視窗
+    this.pageTransitionService.playSplash();
     if (Capacitor.isNativePlatform()) {
       SocialLogin.logout({ provider: 'google' }).catch(err => console.warn('Google 登出失敗:', err));
     }
     this.currentUser = new GoogleAuthUser({});
     this.isLoginIn = false;
-    this.cleanToken();
+    // 先清除已儲存的登入狀態再導回登入頁，避免下次開 App 仍讀到舊 session
+    await this.cleanToken();
     this.router.navigate(["/"]);
   }
 
@@ -324,7 +329,8 @@ export class GoogleAuthService {
     const currentTimeSpan = new Date().getTime();
     if((currentTimeSpan - loginDateTimeSpan)/3600000 <= 720) {
       this.currentUser = new GoogleAuthUser(JSON.parse(!_currentUser.value?"":_currentUser.value));
-      this.checkLogin(this.currentUser);
+      // 還原登入狀態：沿用開場 logo 動畫直接進首頁，不顯示「登入成功」
+      this.checkLogin(this.currentUser, 'restore');
     }
     else {
       alert("閒置過久, 請重新登入");
@@ -343,11 +349,15 @@ export class GoogleAuthService {
   /*
    * 檢查是否成功登入 
    */
-  checkLogin(user: any) {
+  checkLogin(user: any, source: 'manual' | 'restore' = 'manual') {
     this.setLoading(false); // 流程結束, 關閉 loading
     if (this.currentUser) {
-      // 以 logo 登入過場取代「成功登入」提示視窗，過場內顯示登入帳號
-      this.pageTransitionService.playLogin(user.email || "");
+      // 手動登入：logo 過場顯示「登入成功＋帳號」；開 App 還原登入：沿用開場動畫，不顯示文字
+      if (source === 'manual') {
+        this.pageTransitionService.playLogin(user.email || "");
+      } else {
+        this.pageTransitionService.playSplash();
+      }
       this.isLoginIn = true;
       this.routeUrlRecordService.nextPage("home", {});
     }

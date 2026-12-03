@@ -32,7 +32,7 @@ export class LoginPageComponent implements OnInit, OnDestroy {
   ) { }
 
   ngOnInit(): void {
-    alert("請先登入");
+    // 不再於登入頁初始化時跳出「請先登入」：開 App、登出回到此頁時改由 logo 開場動畫銜接
     // 使用 Capacitor 判斷是否運行在原生平台
     this.isNativeApp = Capacitor.isNativePlatform();
     console.log(" isNativeApp: ", this.isNativeApp);

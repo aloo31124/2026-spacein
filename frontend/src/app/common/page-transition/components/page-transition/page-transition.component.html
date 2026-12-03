@@ -1,5 +1,5 @@
 <div class="page-transition" *ngIf="state.isVisible"
-     [ngClass]="{'page-transition-login': state.variant === 'login'}"
+     [ngClass]="{'page-transition-login': state.variant !== 'route', 'page-transition-splash': state.variant === 'splash'}"
      role="status" aria-live="polite">
     <div class="page-transition-content">
         <!-- Space In logo（inline SVG，依 assets/images/logo/logo.png 重繪：立方體＋行星＋光環） -->

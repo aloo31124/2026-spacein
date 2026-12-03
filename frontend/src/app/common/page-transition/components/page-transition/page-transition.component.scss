@@ -12,7 +12,7 @@
     animation: pt-fade-in .18s ease-out both;
 }
 
-// 登入成功：改用品牌紫漸層底，文字反白
+// 登入成功、品牌開場（開 App／登出）：改用品牌紫漸層底，文字反白
 .page-transition-login {
     background: linear-gradient(135deg, #5B1A86 0%, #76187F 55%, #A2177A 100%);
 
@@ -44,6 +44,11 @@
 
 .page-transition-login .pt-logo {
     width: 128px;
+}
+
+// 品牌開場（開 App、登出）：無文字，logo 再放大
+.page-transition-splash .pt-logo {
+    width: 144px;
 }
 
 .pt-cube {
