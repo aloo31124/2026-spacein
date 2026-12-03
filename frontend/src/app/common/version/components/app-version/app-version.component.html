@@ -1,11 +1,22 @@
 <div class="version-info">
-    版本 {{ version.appVersion }}<ng-container *ngIf="version.iosVersion">（iOS {{ version.iosVersion }}）</ng-container>
-    <br>
-    {{ version.buildTime }}
-    <br>
-    deploy git commit: {{ version.commitHash }}
-    <ng-container *ngFor="let title of version.recentCommits">
+    <div class="version-meta">
+        版本 {{ version.appVersion }}<ng-container *ngIf="version.iosVersion">（iOS {{ version.iosVersion }}）</ng-container>
         <br>
-        {{ title }}
-    </ng-container>
+        {{ version.buildTime }}・commit {{ version.commitHash }}
+    </div>
+
+    <!-- 更新紀錄：上個月 1 號起所有更新項目，依月份分組完整列出 -->
+    <section class="changelog" *ngIf="version.changelog.length" aria-label="更新紀錄">
+        <div class="changelog-title">更新紀錄</div>
+        <div class="changelog-month" *ngFor="let group of version.changelog">
+            <div class="month-label">{{ group.month }}（{{ group.items.length }} 項）</div>
+            <ul>
+                <li *ngFor="let item of group.items">
+                    <span class="item-date">{{ item.date }}</span>
+                    <span class="item-type" [attr.data-type]="item.type">{{ item.type }}</span>
+                    <span class="item-title">{{ item.title }}</span>
+                </li>
+            </ul>
+        </div>
+    </section>
 </div>

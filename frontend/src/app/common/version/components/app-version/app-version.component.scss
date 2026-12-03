@@ -2,4 +2,88 @@
     font-size: 12px;
     color: #888;
     line-height: 1.8;
+    width: min(360px, calc(100vw - 32px));
+    margin: 0 auto;
+    text-align: left;
+}
+
+.version-meta {
+    text-align: center;
+}
+
+.changelog {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #faf5fc;
+    border: 1px solid #eadcf0;
+}
+
+.changelog-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #681C82;
+    margin-bottom: 4px;
+}
+
+.changelog-month + .changelog-month {
+    margin-top: 8px;
+}
+
+.month-label {
+    font-weight: 700;
+    color: #8a4fa0;
+}
+
+ul {
+    list-style: none;
+    margin: 2px 0 0;
+    padding: 0;
+}
+
+li {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    column-gap: 6px;
+    align-items: baseline;
+    line-height: 1.5;
+    padding: 3px 0;
+    border-bottom: 1px dashed #eadcf0;
+
+    &:last-child {
+        border-bottom: none;
+    }
+}
+
+// 重設全域 span（padding: 10px、font-size: 20px、nowrap），讓更新項目字級一致並可換行
+.item-date,
+.item-type,
+.item-title {
+    padding: 0;
+    font-size: 12px;
+    white-space: normal;
+}
+
+.item-date {
+    white-space: nowrap;
+    color: #999;
+    font-variant-numeric: tabular-nums;
+}
+
+.item-type {
+    padding: 0 6px;
+    border-radius: 8px;
+    font-size: 11px;
+    color: #fff;
+    background: #9b7aa8;
+    white-space: nowrap;
+
+    &[data-type="新功能"] { background: #2f9e6b; }
+    &[data-type="修正"] { background: #c4553d; }
+    &[data-type="更新"] { background: #681C82; }
+}
+
+.item-title {
+    color: #555;
+    overflow-wrap: anywhere;
 }

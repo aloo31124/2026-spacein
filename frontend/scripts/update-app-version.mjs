@@ -5,7 +5,7 @@
  * 資料來源：
  * - frontend/package.json 的 version（Android versionName／網頁版本）
  * - iOS project.pbxproj 的 MARKETING_VERSION／CURRENT_PROJECT_VERSION
- * - git：目前 commit 短 hash 與最近 3 筆 commit 標題
+ * - git：目前 commit 短 hash，以及上個月 1 號起所有 commit（依月份分組的更新紀錄）
  * - 建置時間（Asia/Taipei）
  *
  * 由 frontend `npm run build:prod` 的 prebuild:prod 自動執行；
@@ -25,23 +25,46 @@ function git(args) {
   return execFileSync('git', args, { cwd: repoRoot, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
 }
 
+// 更新紀錄收錄範圍：上個月 1 號（台北時間）起的所有 commit，例如 12 月建置即涵蓋 11、12 月
+const TYPE_LABELS = { feature: '新功能', fix: '修正', update: '更新', docs: '文件', test: '測試', reactor: '重構', refactor: '重構', skills: '文件' };
+const nowTaipei = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Taipei' }));
+const sinceDate = new Date(nowTaipei.getFullYear(), nowTaipei.getMonth() - 1, 1);
+const since = `${sinceDate.getFullYear()}-${String(sinceDate.getMonth() + 1).padStart(2, '0')}-01T00:00:00+08:00`;
+
+/**
+ * 將 commit 標題整理為更新項目：去除開頭的 [類型] 與工單佔位符（# / #? / #123），類型轉為中文標籤；標題完整保留不截斷。
+ */
+function toChangelogItem(date, subject) {
+  const match = subject.match(/^\[(\w+)\]\s*(#\S*)?\s*(.*)$/);
+  const type = match ? match[1].toLowerCase() : '';
+  const title = (match ? match[3] : subject).replace(/\s+/g, ' ').trim();
+  return { date, type: TYPE_LABELS[type] || '更新', title };
+}
+
 let commitHash;
-let recentCommits;
+let changelog;
 try {
   commitHash = git(['rev-parse', '--short', 'HEAD']);
-  recentCommits = git(['log', '-3', '--format=%s'])
+  const lines = git(['log', `--since=${since}`, '--date=format-local:%Y-%m-%d', '--format=%ad%x09%s'])
     .split('\n')
-    .filter(Boolean)
-    // 去除 commit 規範中的工單佔位符，並限制長度避免版面過長
-    .map(s => s.replace(/\s#\?\s|\s#\s/g, ' ').replace(/\s+/g, ' ').trim())
-    .map(s => (s.length > 48 ? `${s.slice(0, 48)}…` : s));
+    .filter(Boolean);
+  // 依月份分組（新到舊）
+  const groups = new Map();
+  for (const line of lines) {
+    const [ymd, subject] = line.split('\t');
+    const [y, m, d] = ymd.split('-');
+    const month = `${y} 年 ${Number(m)} 月`;
+    if (!groups.has(month)) groups.set(month, []);
+    groups.get(month).push(toChangelogItem(`${m}/${d}`, subject));
+  }
+  changelog = [...groups].map(([month, items]) => ({ month, items }));
 } catch {
   if (existsSync(outFile)) {
     console.log('[app-version] 無法取得 git 資訊，保留既有版本常數。');
     process.exit(0);
   }
   commitHash = 'unknown';
-  recentCommits = [];
+  changelog = [];
 }
 
 const appVersion = JSON.parse(readFileSync(join(frontendDir, 'package.json'), 'utf8')).version;
@@ -74,12 +97,13 @@ export const APP_VERSION = {
   iosVersion: ${JSON.stringify(iosVersion)},
   /** 建置時 git commit 短 hash */
   commitHash: ${JSON.stringify(commitHash)},
-  /** 最近 3 筆 commit 標題 */
-  recentCommits: ${JSON.stringify(recentCommits, null, 2).replace(/\n/g, '\n  ')},
+  /** 更新紀錄：上個月 1 號起所有 commit，依月份分組（新到舊） */
+  changelog: ${JSON.stringify(changelog, null, 2).replace(/\n/g, '\n  ')},
   /** 建置時間（Asia/Taipei） */
   buildTime: ${JSON.stringify(buildTime)},
 };
 `;
 
 writeFileSync(outFile, content);
-console.log(`[app-version] ${appVersion}${iosVersion ? ` / iOS ${iosVersion}` : ''} @ ${commitHash} (${buildTime})`);
+const itemCount = changelog.reduce((n, g) => n + g.items.length, 0);
+console.log(`[app-version] ${appVersion}${iosVersion ? ` / iOS ${iosVersion}` : ''} @ ${commitHash} (${buildTime})，更新紀錄 ${itemCount} 項（${since.slice(0, 10)} 起）`);
