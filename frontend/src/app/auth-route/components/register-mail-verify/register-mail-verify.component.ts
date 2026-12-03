@@ -22,16 +22,16 @@ export class RegisterMailVerifyComponent {
   ngOnInit() {
     this.activatedRoute.queryParams.subscribe(params => {
       this.mail = params['mail'];
-      alert(this.mail);
     });
   }
 
   sendCode() {
     if(this.verifyCode.trim() === "") {
       alert("請輸入驗證碼");
+      return; // 未輸入時停止流程，不呼叫 API
     }
 
-    this.registerService.sendCode(this.mail, this.verifyCode)
+    this.registerService.sendCode(this.mail, this.verifyCode.trim())
       .subscribe(
         res => {
           //alert("驗證成功" + res.verifyResult);

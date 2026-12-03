@@ -21,7 +21,7 @@ export class ForgetPasswordMailComponent {
 
   sendMail() {
     if(this.mail.trim() === "") {
-      alert("請輸入信件");
+      alert("請輸入信箱");
       return;
     }
 

@@ -22,16 +22,16 @@ export class ForgetPasswordVerityComponent {
   ngOnInit() {
     this.activatedRoute.queryParams.subscribe(params => {
       this.mail = params['mail'];
-      alert(this.mail);
     });
   }
 
   sendCode() {
     if(this.verifyCode.trim() === "") {
       alert("請輸入驗證碼");
+      return; // 未輸入時停止流程，不呼叫 API
     }
 
-    this.registerService.sendCode(this.mail, this.verifyCode)
+    this.registerService.sendCode(this.mail, this.verifyCode.trim())
       .subscribe(
         res => {
           //alert("驗證成功" + res.verifyResult);
@@ -39,7 +39,7 @@ export class ForgetPasswordVerityComponent {
             alert("驗證成功");
             this.routeUrlRecordService.nextPage("password-change", {mail: this.mail});
           } else {
-            alert("驗證錯誤: " + res.verifyResult);
+            alert("驗證碼錯誤，請確認信箱中的驗證碼後重新輸入");
           }
         },
         err => {

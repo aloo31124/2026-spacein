@@ -22,13 +22,16 @@ export class PasswordChangeComponent {
   ngOnInit() {
     this.activatedRoute.queryParams.subscribe(params => {
       this.mail = params['mail'];
-      alert(this.mail);
     });
   }
 
   clickChangePassword() {
     if(this.password.trim() === "") {
       alert("請輸入密碼");
+      return;
+    }
+    if(this.password !== this.passwordConfirm) {
+      alert("兩次輸入的密碼不一致，請重新確認");
       return;
     }
 
